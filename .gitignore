@@ -55,6 +55,10 @@ dmypy.json
 .agent/logs/
 .agent/state.json
 
+# External repos (installed via scripts)
+.agent/autoresearch-opencode/
+skills/
+
 # Autoresearch
 autoresearch.jsonl
 autoresearch-dashboard.md
