@@ -10,8 +10,6 @@ dist/
 downloads/
 eggs/
 .eggs/
-lib/
-lib64/
 parts/
 sdist/
 var/
@@ -51,17 +49,11 @@ dmypy.json
 # Ruff
 .ruff_cache/
 
-# OpenCode agent (tracked selectively)
-# Unignore lib/ inside .opencode (global lib/ rule would match it)
-!.opencode/lib/
+# OpenCode agent (selectively tracked)
 .opencode/node_modules/
 .opencode/package-lock.json
 .opencode/logs/
 .opencode/state.json
-
-# External repos (installed via scripts)
-.agent/
-skills/
 
 # Autoresearch
 autoresearch.jsonl
