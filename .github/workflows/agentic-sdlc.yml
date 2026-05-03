@@ -1,0 +1,92 @@
+name: Agentic SDLC
+
+on:
+  issues:
+    types: [labeled]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: 'Issue number to process'
+        required: false
+        type: string
+
+env:
+  UV_SYSTEM_PYTHON: 1
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    if: github.event.label.name == 'needs-triage' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.x"
+      - name: Install Python
+        run: uv python install 3.12
+      - name: Triage issues
+        run: |
+          echo "Running triage..."
+          # In full implementation, this would run /triage via an agent
+          gh issue list --state open --label needs-triage --json number,title
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+  implement:
+    runs-on: ubuntu-latest
+    if: github.event.label.name == 'ready-for-agent' || github.event_name == 'workflow_dispatch'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.x"
+      - name: Install Python
+        run: uv python install 3.12
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Run orchestrator
+        run: |
+          if [ -n "${{ github.event.inputs.issue_number }}" ]; then
+            ./.agent/sdlc-orchestrator.sh "${{ github.event.inputs.issue_number }}"
+          elif [ -n "${{ github.event.issue.number }}" ]; then
+            ./.agent/sdlc-orchestrator.sh "${{ github.event.issue.number }}"
+          else
+            ./.agent/sdlc-orchestrator.sh
+          fi
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HITL_MODE: 0
+          SKIP_OPTIMIZE: 1
+          MAX_RETRIES: 3
+
+  validate:
+    runs-on: ubuntu-latest
+    needs: implement
+    if: always() && needs.implement.result == 'success'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v3
+        with:
+          version: "0.11.x"
+      - name: Install Python
+        run: uv python install 3.12
+      - name: Install dependencies
+        run: uv sync --extra dev
+      - name: Lint
+        run: uv run ruff check src/ tests/
+      - name: Format check
+        run: uv run ruff format --check src/ tests/
+      - name: Type check
+        run: uv run mypy src/
+      - name: Test
+        run: uv run pytest -x -n auto
+      - name: Spec compliance check
+        run: |
+          echo "Running spec-kit CI guard..."
+          # In full implementation, this would run spec-kit-ci-guard
+          ls .specify/specs/*/spec.md >/dev/null 2>&1 || echo "No specs found"

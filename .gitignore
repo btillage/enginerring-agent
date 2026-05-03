@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual environments
+.venv/
+venv/
+ENV/
+env/
+
+# IDEs
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Testing
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+
+# MyPy
+.mypy_cache/
+.dmypy.json
+dmypy.json
+
+# Ruff
+.ruff_cache/
+
+# Agent logs
+.agent/logs/
+.agent/state.json
+
+# Autoresearch
+autoresearch.jsonl
+autoresearch-dashboard.md
+autoresearch.md
+autoresearch.sh
+experiments/
+worklog.md
+.autoresearch-off
+
+# OpenCode (may contain credentials)
+.opencode/
+
+# Spec Kit
+.specify/specs/
+
+# SQLite
+*.db
+*.sqlite
+*.sqlite3
