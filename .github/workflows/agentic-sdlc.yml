@@ -51,11 +51,11 @@ jobs:
       - name: Run orchestrator
         run: |
           if [ -n "${{ github.event.inputs.issue_number }}" ]; then
-            ./.agent/sdlc-orchestrator.sh "${{ github.event.inputs.issue_number }}"
+            ./sdlc-orchestrator.sh "${{ github.event.inputs.issue_number }}"
           elif [ -n "${{ github.event.issue.number }}" ]; then
-            ./.agent/sdlc-orchestrator.sh "${{ github.event.issue.number }}"
+            ./sdlc-orchestrator.sh "${{ github.event.issue.number }}"
           else
-            ./.agent/sdlc-orchestrator.sh
+            ./sdlc-orchestrator.sh
           fi
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

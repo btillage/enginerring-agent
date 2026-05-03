@@ -16,7 +16,7 @@ echo "[06-optimize] Starting optimization phase..."
 cd "$PROJECT_ROOT"
 
 # Check if autoresearch is available
-if [[ ! -f ".agent/autoresearch-opencode/autoresearch.sh" ]]; then
+if [[ ! -f "~/.config/opencode/skills/autoresearch/SKILL.md" ]]; then
     echo "[06-optimize] WARNING: Autoresearch not installed. Skipping."
     state_save "$ISSUE" "06-optimize" "$BRANCH" "skipped"
     exit 0

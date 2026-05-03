@@ -51,12 +51,16 @@ dmypy.json
 # Ruff
 .ruff_cache/
 
-# Agent logs
-.agent/logs/
-.agent/state.json
+# OpenCode agent (tracked selectively)
+# Unignore lib/ inside .opencode (global lib/ rule would match it)
+!.opencode/lib/
+.opencode/node_modules/
+.opencode/package-lock.json
+.opencode/logs/
+.opencode/state.json
 
 # External repos (installed via scripts)
-.agent/autoresearch-opencode/
+.agent/
 skills/
 
 # Autoresearch
@@ -67,9 +71,6 @@ autoresearch.sh
 experiments/
 worklog.md
 .autoresearch-off
-
-# OpenCode (may contain credentials)
-.opencode/
 
 # Spec Kit
 .specify/specs/

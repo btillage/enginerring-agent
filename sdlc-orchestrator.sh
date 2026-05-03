@@ -1,19 +1,19 @@
 #!/bin/bash
 # Agentic SDLC Orchestrator for Kalshi Trader
 # Chains Spec-Kit, Matt Pocock Skills, and Autoresearch into a unified pipeline
-# Usage: ./.agent/sdlc-orchestrator.sh [issue-number]
+# Usage: ./sdlc-orchestrator.sh [issue-number]
 
 set -euo pipefail
 
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PROJECT_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
-source "${SCRIPT_DIR}/lib/state.sh"
-source "${SCRIPT_DIR}/lib/tracker.sh"
-source "${SCRIPT_DIR}/lib/failover.sh"
+PROJECT_ROOT="${SCRIPT_DIR}"
+source "${PROJECT_ROOT}/.opencode/lib/state.sh"
+source "${PROJECT_ROOT}/.opencode/lib/tracker.sh"
+source "${PROJECT_ROOT}/.opencode/lib/failover.sh"
 
 # Configuration
-PHASE_DIR="${SCRIPT_DIR}/phases"
-LOG_DIR="${PROJECT_ROOT}/.agent/logs"
+PHASE_DIR="${PROJECT_ROOT}/.opencode/phases"
+LOG_DIR="${PROJECT_ROOT}/.opencode/logs"
 mkdir -p "${LOG_DIR}"
 
 # Colors
